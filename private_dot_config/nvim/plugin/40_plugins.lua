@@ -123,7 +123,10 @@ Z.now_if_args(
   function()
     require('mini.files').setup({
       mappings = {
-        go_in_plus = 'l',
+        go_in = '',
+        go_in_plus = 'L',
+        go_out = 'H',
+        go_out_plus = '-',
         synchronize = 'S',
       },
     })
