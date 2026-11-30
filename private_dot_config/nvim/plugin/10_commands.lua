@@ -129,6 +129,9 @@ vim.api.nvim_create_user_command('Cmdiff', function()
       local buf = vim.api.nvim_create_buf(false, true)
       vim.bo[buf].filetype = 'diff'
       vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+
+      vim.cmd('vsplit')
+      vim.cmd('wincmd l')
       vim.api.nvim_set_current_buf(buf)
     end)
   end)
