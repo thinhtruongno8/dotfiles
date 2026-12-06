@@ -321,7 +321,7 @@ default_mode "locked"
 // Default: $SHELL
 // 
 {{ if eq .chezmoi.os "windows" -}}
-default_shell "nu"
+default_shell "powershell"
 {{- else -}}
 default_shell "zsh"
 {{- end }}
