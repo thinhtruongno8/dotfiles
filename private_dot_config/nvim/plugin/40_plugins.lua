@@ -13,6 +13,7 @@ local plugins = {
   'https://github.com/hedyhli/outline.nvim',
   'https://github.com/stevearc/quicker.nvim',
   'https://github.com/lukas-reineke/indent-blankline.nvim',
+  'https://github.com/folke/zen-mode.nvim',
 
   'https://github.com/nvim-lua/plenary.nvim',
   { src = 'https://github.com/ThePrimeagen/harpoon', version = 'harpoon2' },
@@ -451,3 +452,13 @@ Z.now(function()
     },
   })
 end)
+
+Z.later(
+  function()
+    require('zen-mode').setup({
+      window = {
+        width = 85,
+      },
+    })
+  end
+)

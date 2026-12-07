@@ -107,6 +107,9 @@ map('n', '<leader>bf', conform_format, 'conform format')
 -- plugin: MeanderingProgrammer/render-markdown.nvim
 map('n', '<leader>bm', '<Cmd>RenderMarkdown toggle<CR>', 'toggle markdown')
 
+-- plugin: folke/zen-mode.nvim
+map('n', '<leader>bz', '<Cmd>ZenMode<CR>', 'toggle zenmode')
+
 -- plugin: andyg/leap.nvim
 map('nxo', 's', '<Plug>(leap)', 'leap')
 
