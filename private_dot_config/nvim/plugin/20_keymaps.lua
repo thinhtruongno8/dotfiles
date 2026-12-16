@@ -23,9 +23,7 @@ local function conform_format()
     return
   end
   local fmt = 'lsp'
-  if #fmts > 0 then
-    fmt = fmts[1].name
-  end
+  if #fmts > 0 then fmt = fmts[1].name end
   vim.notify('formatting with ' .. fmt)
   conform.format()
   vim.notify('formatting done.')
@@ -91,6 +89,8 @@ map('n', '<leader>fg', '<Cmd>Pick grep_live<CR>')
 
 map('n', '<leader>fp', '<Cmd>Pick projects<CR>')
 map('n', '<leader>,', '<Cmd>Pick dotfiles<CR>', 'pick dotfiles')
+
+-- plugin: MiniNotify
 map('n', '<leader>fm', '<Cmd>lua MiniNotify.show_history()<CR>')
 
 -- plugin: MiniFiles

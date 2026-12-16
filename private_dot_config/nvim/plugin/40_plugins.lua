@@ -417,7 +417,7 @@ Z.on_filetype(
       pipe_table = {
         enabled = true,
         wrap = false,
-      }
+      },
     })
   end
 )
