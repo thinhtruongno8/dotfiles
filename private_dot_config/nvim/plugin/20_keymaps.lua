@@ -70,25 +70,25 @@ map('n', '<leader>r', '<Cmd>Run<CR>', 'split tmux panes and run stuff')
 -- plugin: mini.surround
 map('n', 'yss', 'ys_', 'Add surrounding linewise', { remap = true })
 
--- plugin: MiniPick and MiniExtra
-map('n', 'grd', "<Cmd>Pick lsp scope='definition'<CR>")
-map('n', 'gri', "<Cmd>Pick lsp scope='implementation'<CR>")
-map('n', 'grr', "<Cmd>Pick lsp scope='references'<CR>")
-map('n', 'grt', "<Cmd>Pick lsp scope='type_definition'<CR>")
-map('n', 'gO', "<Cmd>Pick lsp scope='document_symbol'<CR>")
-map('n', 'gW', "<Cmd>Pick lsp scope='workspace_symbol_live'<CR>")
+-- plugin: Snacks.picker
+map('n', 'grd', '<Cmd>lua Snacks.picker.lsp_definitions()<CR>')
+map('n', 'gri', '<Cmd>lua Snacks.picker.lsp_implementations()<CR>')
+map('n', 'grr', '<Cmd>lua Snacks.picker.lsp_references()<CR>')
+map('n', 'grt', '<Cmd>lua Snacks.picker.lsp_type_definitions()<CR>')
+map('n', 'gO', '<Cmd>lua Snacks.picker.lsp_symbols()<CR>')
+map('n', 'gW', '<Cmd>lua Snacks.picker.lsp_workspace_symbols()<CR>')
 
 -- stylua: ignore start
-map('n', '<leader> ',  '<Cmd>Pick files<CR>')
-map('n', '<leader>fh', '<Cmd>Pick help<CR>')
-map('n', '<leader>fk', '<Cmd>Pick keymaps<CR>')
-map('n', '<leader>fb', '<Cmd>Pick buffers<CR>')
-map('n', '<leader>fr', '<Cmd>Pick resume<CR>')
-map('n', '<leader>fg', '<Cmd>Pick grep_live<CR>')
+map('n', '<leader> ',  '<Cmd>lua Snacks.picker.files()<CR>')
+map('n', '<leader>fh', '<Cmd>lua Snacks.picker.help()<CR>')
+map('n', '<leader>fk', '<Cmd>lua Snacks.picker.keymaps()<CR>')
+map('n', '<leader>fb', '<Cmd>lua Snacks.picker.buffers()<CR>')
+map('n', '<leader>fr', '<Cmd>lua Snacks.picker.resume()<CR>')
+map('n', '<leader>fg', '<Cmd>lua Snacks.picker.grep()<CR>')
 -- stylua: ignore end
 
-map('n', '<leader>fp', '<Cmd>Pick projects<CR>')
-map('n', '<leader>,', '<Cmd>Pick dotfiles<CR>', 'pick dotfiles')
+map('n', '<leader>fp', '<Cmd>lua Snacks.picker.projects()<CR>')
+map('n', '<leader>,', '<Cmd>lua Snacks.picker.dotfiles()<CR>', 'pick dotfiles')
 
 -- plugin: MiniNotify
 map('n', '<leader>fm', '<Cmd>lua MiniNotify.show_history()<CR>')

@@ -94,13 +94,28 @@ Z.now(function()
   vim.cmd.colorscheme('kanagawa')
 end)
 
-Z.now(
-  function()
-    require('snacks').setup({
-      statuscolumn = { enabled = true },
-    })
-  end
-)
+Z.now(function()
+  require('snacks').setup({
+    statuscolumn = { enabled = true },
+    picker = {
+      sources = {
+        projects = {
+          finder = 'proc',
+          cmd = 'tt',
+          format = 'file',
+          confirm = 'jump',
+          ---@param item snacks.picker.finder.Item
+          transform = function(item) item.file = item.text end,
+        },
+        dotfiles = {
+          finder = 'files',
+          format = 'file',
+          cwd = vim.fn.expand('~/.local/share/chezmoi'),
+        },
+      },
+    },
+  })
+end)
 
 -- ┌──────────────────────┐
 -- │ mini.nvim            │
