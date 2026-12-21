@@ -12,13 +12,11 @@ local plugins = {
   'https://github.com/NMAC427/guess-indent.nvim',
   'https://github.com/hedyhli/outline.nvim',
   'https://github.com/stevearc/quicker.nvim',
-  'https://github.com/lukas-reineke/indent-blankline.nvim',
   'https://github.com/folke/zen-mode.nvim',
 
   'https://github.com/nvim-lua/plenary.nvim',
   { src = 'https://github.com/ThePrimeagen/harpoon', version = 'harpoon2' },
 
-  'https://github.com/saghen/blink.indent',
   'https://github.com/norcalli/nvim-terminal.lua',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   'https://github.com/rachartier/tiny-inline-diagnostic.nvim',
@@ -97,6 +95,7 @@ end)
 Z.now(function()
   require('snacks').setup({
     statuscolumn = { enabled = true },
+    indent = { enabled = true },
     picker = {
       sources = {
         projects = {
@@ -450,23 +449,6 @@ Z.now(function()
 end)
 
 Z.later(function() require('quicker').setup() end)
-
-Z.now(function()
-  require('ibl').setup()
-  local exclude_fts = require('ibl.config').default_config.exclude.filetypes
-  require('ibl').overwrite({
-    scope = {
-      show_start = false,
-      show_end = false,
-    },
-    exclude = {
-      filetypes = vim.tbl_filter(
-        function(ft) return ft ~= 'help' end,
-        exclude_fts
-      ),
-    },
-  })
-end)
 
 Z.later(
   function()
