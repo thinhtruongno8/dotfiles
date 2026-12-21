@@ -142,7 +142,7 @@ Z.now_if_args(
         go_in_plus = 'L',
         go_out = 'H',
         go_out_plus = '-',
-        synchronize = 'S',
+        synchronize = '<C-s>',
       },
     })
   end
