@@ -136,16 +136,15 @@ map('n',  '<leader>gB', '<Cmd>Gitsigns toggle_current_line_blame<CR>', 'git blam
 -- stylua: ignore end
 
 -- plugin: sidekick.nvim
-local harness = 'opencode'
 map(
   'n',
   '<leader>ii',
-  ('<Cmd>Sidekick cli toggle focus=true name=%s<CR>'):format(harness),
+  ('<Cmd>Sidekick cli toggle focus=true name=%s<CR>'):format(Z.harness),
   'opensidekick'
 )
 map(
   'n',
   '<leader>if',
-  ('<Cmd>Sidekick cli send msg="{file}" focus=true name=%s<CR>'):format(harness),
+  ('<Cmd>Sidekick cli send msg="{file}" focus=true name=%s<CR>'):format(Z.harness),
   'opensidekick'
 )

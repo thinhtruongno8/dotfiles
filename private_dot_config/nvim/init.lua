@@ -1,6 +1,12 @@
 _G.Z = {}
 
 -- ┌──────────────────────┐
+-- │ Global settings      │
+-- └──────────────────────┘
+Z.enable_animate = true
+Z.harness = 'opencode'
+
+-- ┌──────────────────────┐
 -- │ Troubleshoot helpers │
 -- └──────────────────────┘
 

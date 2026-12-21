@@ -96,7 +96,10 @@ end)
 Z.now(function()
   require('snacks').setup({
     statuscolumn = { enabled = true },
-    indent = { enabled = true },
+    indent = {
+      enabled = true,
+      animate = { enabled = Z.enable_animate },
+    },
     picker = {
       sources = {
         projects = {
