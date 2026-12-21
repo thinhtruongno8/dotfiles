@@ -144,7 +144,7 @@ vim.api.nvim_create_user_command('Cma', function()
     vim.notify(curr_file .. ' not managed by chezmoi')
     return
   end
-  vim.notify('chezmoi apply --force' .. target)
+  vim.notify('chezmoi apply --force ' .. target)
   vim.system({ 'chezmoi', 'apply', '--force', target }, { text = true }, function(obj)
     if obj.code ~= 0 then
       vim.notify('Cma error: ' .. obj.stderr)
