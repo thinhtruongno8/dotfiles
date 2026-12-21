@@ -1,12 +1,44 @@
 #!/usr/bin/env zsh
-# xdg-open replacement for WSL. Opens http(s) URLs in the default Windows browser.
-# Install: cp xdg-open ~/.local/bin/ && chmod +x ~/.local/bin/xdg-open
-#          (~/.local/bin must come first in PATH)
+# Opens http(s) URLs in the default Windows browser.
 
-emulate -L zsh
+emulate zsh
 setopt no_unset
+zmodload zsh/datetime zsh/stat
+umask 077
 
-die() { print -u2 -r -- "xdg-open: $1"; exit 1 }
+typeset -r raw_args="$*"
+
+# One log file per day in a private dir under /tmp. Old days are never written again, so
+# systemd-tmpfiles removes them after 10 days (see /usr/lib/tmpfiles.d/tmp.conf).
+typeset -r log_dir=/tmp/wslview-$UID
+typeset -ri log_max_bytes=$(( 10 * 1024 * 1024 ))
+
+# log RESULT. Best effort: a logging problem must never stop the URL from opening.
+log() {
+    {
+        local -a st
+        local day ts parent file
+        [[ -d $log_dir ]] || mkdir -m 700 -- $log_dir
+        # /tmp is shared: only use the dir if it is a real dir, owned by us, with mode 700.
+        [[ -d $log_dir && ! -L $log_dir && -O $log_dir ]] || return 0
+        zstat -A st +mode -- $log_dir || return 0
+        (( (st[1] & 8#7777) == 8#700 )) || return 0
+
+        strftime -s day %Y-%m-%d $EPOCHSECONDS
+        strftime -s ts %Y-%m-%dT%H:%M:%S%z $EPOCHSECONDS
+        file=$log_dir/wslview-$day.log
+        if [[ -e $file ]]; then
+            zstat -A st +size -- $file || return 0
+            (( st[1] < log_max_bytes )) || return 0
+        fi
+        parent=$(<"/proc/$PPID/comm") || parent=?
+        # (q+) escapes control characters so the argument cannot forge log lines.
+        print -r -- "$ts pid=$$ parent=$parent result=${(q+)1} url=${(q+)raw_args[1,2048]}" >> $file
+    } 2>/dev/null
+    return 0
+}
+
+die() { log "refused: $1"; print -u2 -r -- "xdg-open: $1"; exit 1 }
 
 (( $# == 1 )) || die "usage: xdg-open URL"
 typeset url=$1
@@ -18,11 +50,13 @@ typeset url=$1
 typeset -r re='^[hH][tT][tT][pP][sS]?://[A-Za-z0-9._~%@:-]+([/?#][A-Za-z0-9._~:/?#@!&=+,;%*-]*)?$'
 [[ $url =~ $re ]] || die "refusing to open: only plain http(s) URLs are allowed"
 
-# Absolute path avoids a hijacked explorer.exe earlier in $PATH.
-typeset explorer=/mnt/c/Windows/explorer.exe
-[[ -x $explorer ]] || explorer=$(command -v explorer.exe) || die "explorer.exe not found (is WSL interop enabled?)"
+# Absolute path avoids a hijacked rundll32.exe earlier in $PATH.
+typeset rundll32=/mnt/c/Windows/System32/rundll32.exe
+[[ -x $rundll32 ]] || rundll32=$(command -v rundll32.exe) || die "rundll32.exe not found (is WSL interop enabled?)"
 
-# explorer.exe takes the URL as a plain argument. No cmd.exe or PowerShell parsing.
-# It returns exit code 1 even on success, so the status is ignored.
-"$explorer" "$url" >/dev/null 2>&1
+# rundll32 takes the URL as a plain argument. No cmd.exe or PowerShell parsing.
+# FileProtocolHandler would also run local files, so the allowlist above must stay strict.
+# The exit status is ignored.
+log opened
+"$rundll32" url.dll,FileProtocolHandler "$url" >/dev/null 2>&1
 exit 0
