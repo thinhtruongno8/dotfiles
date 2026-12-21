@@ -20,6 +20,7 @@ local plugins = {
   'https://github.com/norcalli/nvim-terminal.lua',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   'https://github.com/rachartier/tiny-inline-diagnostic.nvim',
+  'https://github.com/folke/sidekick.nvim',
 
   -- fold like vscode
   'https://github.com/kevinhwang91/nvim-ufo',
@@ -457,5 +458,11 @@ Z.later(
         width = 85,
       },
     })
+  end
+)
+
+Z.later(
+  function()
+    require('sidekick').setup({})
   end
 )

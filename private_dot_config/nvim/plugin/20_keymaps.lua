@@ -32,7 +32,7 @@ end
 map('i', '<C-c>', '<Esc>')
 map('i', '<C-l>', '<Right>', 'Move cursor to the right')
 map('n', '<Esc>', '<Cmd>nohlsearch<CR>', 'Stop search highlighting')
-map('t', '<Esc><Esc>', '<C-\\><C-n>', 'Escape terminal mode')
+map('t', '<C-q>', '<C-\\><C-n>', 'Escape terminal mode')
 
 map('nv', '<leader>d', '"+d')
 map('nv', '<leader>d', '"+d')
@@ -134,3 +134,18 @@ map('n',  '[h',         '<Cmd>Gitsigns nav_hunk prev<CR>',             'git prev
 map('n',  '<leader>gb', '<Cmd>Gitsigns blame<CR>',                     'git blame buffer')
 map('n',  '<leader>gB', '<Cmd>Gitsigns toggle_current_line_blame<CR>', 'git blame line')
 -- stylua: ignore end
+
+-- plugin: sidekick.nvim
+local harness = 'opencode'
+map(
+  'n',
+  '<leader>ii',
+  ('<Cmd>Sidekick cli toggle focus=true name=%s<CR>'):format(harness),
+  'opensidekick'
+)
+map(
+  'n',
+  '<leader>if',
+  ('<Cmd>Sidekick cli send msg="{file}" focus=true name=%s<CR>'):format(harness),
+  'opensidekick'
+)
