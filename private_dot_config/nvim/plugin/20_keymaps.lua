@@ -51,8 +51,8 @@ map('n', '<C-p>', '<Cmd>cprev<CR>zz')
 map('x', '>', '>gv', 'shift lines right nonstop')
 map('x', '<', '<gv', 'shift lines left nonstop')
 
-map('n', '[e', '<Cmd>move--v:count1<CR>')
-map('n', ']e', '<Cmd>move+v:count1<CR>')
+map('n', '[e', '<Cmd>execute "move" . (line(".") - 1 - v:count1)<CR>')
+map('n', ']e', '<Cmd>execute "move" . (line(".") + v:count1)<CR>')
 
 map('n', '<leader>q', vim.diagnostic.open_float, 'diag open float')
 
