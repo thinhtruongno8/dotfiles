@@ -8,4 +8,4 @@ usage() {
 title="$1"
 msg="${2:-done}"
 
-powershell.exe "st.ps1 $title $msg"
+powershell.exe -NoProfile -Command "& st.ps1 '$title' '$msg'"
